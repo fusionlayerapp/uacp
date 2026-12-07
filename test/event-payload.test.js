@@ -128,7 +128,7 @@ function validatePayload(payload, scopeKeyHex, eventMeta) {
   const aadBuf = encodeCanonicalAAD(payload.aad)
 
   try {
-    const decipher = crypto.createDecipheriv('aes-256-gcm', key, nonce)
+    const decipher = crypto.createDecipheriv('aes-256-gcm', key, nonce, { authTagLength: 16 })
     decipher.setAAD(aadBuf)
     decipher.setAuthTag(tagBuf)
     const plaintext = Buffer.concat([decipher.update(ciphertextBuf), decipher.final()])
@@ -307,6 +307,16 @@ describe('test_scenario_negative_tampered_ciphertext_fails_with_DECRYPT_FAILED',
   it('one flipped byte in ciphertext results in DECRYPT_FAILED', () => {
     const fixture = loadFixture('negative-01-tampered-ciphertext.json')
     const result = validatePayload(fixture.payload, fixture.scope_key_hex, fixture.event_meta)
+    assert.ok(!result.ok, 'expected decryption to fail')
+    assert.strictEqual(result.error, ERROR_CODES.DECRYPT_FAILED)
+  })
+})
+
+describe('test_negative_truncated_tag_fails_with_DECRYPT_FAILED', () => {
+  it('a tag truncated to 4 bytes is refused, not checked against 32 bits', () => {
+    const fixture = loadFixture('01-valid-round-trip.json')
+    const tag = toB64url(fromB64url(fixture.payload.tag).subarray(0, 4))
+    const result = validatePayload({ ...fixture.payload, tag }, fixture.scope_key_hex, fixture.event_meta)
     assert.ok(!result.ok, 'expected decryption to fail')
     assert.strictEqual(result.error, ERROR_CODES.DECRYPT_FAILED)
   })

@@ -30,6 +30,6 @@
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "canonicalize": "^3.0.0",
-    "js-yaml": "^4.1.0"
+    "js-yaml": "^4.3.2"
   }
 }

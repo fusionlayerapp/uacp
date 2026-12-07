@@ -138,7 +138,7 @@ function decryptScopeKey(entry, recipientX25519Priv) {
   const shared = crypto.diffieHellman({ privateKey: recipientX25519Priv, publicKey: ephemeralPubKey })
   const derived = Buffer.from(crypto.hkdfSync('sha256', shared, Buffer.alloc(0), 'uacp-scope-key-v1', 32))
 
-  const decipher = crypto.createDecipheriv('aes-256-gcm', derived, nonce)
+  const decipher = crypto.createDecipheriv('aes-256-gcm', derived, nonce, { authTagLength: 16 })
   decipher.setAuthTag(authTag)
   return Buffer.concat([decipher.update(gcmCt), decipher.final()])
 }

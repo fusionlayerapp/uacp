@@ -91,7 +91,7 @@ function encrypt(key, nonce, plaintext, aadBuf) {
 }
 
 function decrypt(key, nonce, ciphertextBuf, tagBuf, aadBuf) {
-  const decipher = crypto.createDecipheriv('aes-256-gcm', key, nonce)
+  const decipher = crypto.createDecipheriv('aes-256-gcm', key, nonce, { authTagLength: 16 })
   decipher.setAAD(aadBuf)
   decipher.setAuthTag(tagBuf)
   return Buffer.concat([decipher.update(ciphertextBuf), decipher.final()])
