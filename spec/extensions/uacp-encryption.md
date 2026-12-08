@@ -1,9 +1,9 @@
 # uacp-encryption — Encrypted Envelope Extension
 
 **Status:** Optional extension  
-**Version:** 0.5.0  
+**Version:** 0.7.0  
 **Identifier:** `uacp-encryption`  
-**Schema:** `schema/extensions/uacp-encryption.schema.json`
+**Schema:** `schema/0.7.0/extensions/uacp-encryption.schema.json`
 
 ---
 
@@ -75,7 +75,7 @@ Implementations MUST NOT pad plaintext. Implementations SHOULD NOT leak message 
 To conform to the `uacp-encryption` extension:
 
 - All encrypted envelopes emitted by the implementation MUST satisfy the field requirements above.
-- Implementations MUST validate envelopes against `schema/extensions/uacp-encryption.schema.json`.
+- Implementations MUST validate envelopes against `schema/0.7.0/extensions/uacp-encryption.schema.json`.
 - Implementations SHOULD declare extension support in their conformance documentation.
 
 ---

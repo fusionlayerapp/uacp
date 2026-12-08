@@ -1,7 +1,7 @@
 # UACP Conformance
 
 This document defines what it means for an implementation to conform to UACP
-v0.6.0, the interface a test harness expects, and the registry of verified
+v0.7.0, the interface a test harness expects, and the registry of verified
 implementations.
 
 ## 1. Conformance levels
@@ -27,8 +27,8 @@ the harness in §3. Unverified claims are self-declared and carry no trust.
 To claim level N, an implementation MUST pass every check below at or below N:
 
 1. **Schema** — emits documents that validate against the published JSON
-   Schemas (`schema/conversation.schema.json`, `schema/export.schema.json`).
-   Extension schemas (`schema/extensions/`) are required only for documents that
+   Schemas (`schema/0.7.0/conversation.schema.json`, `schema/0.7.0/export.schema.json`).
+   Extension schemas (`schema/0.7.0/extensions/`) are required only for documents that
    declare the corresponding extension.
 2. **Round-trip** — parsing any published test vector, then re-emitting it,
    produces a document that differs from the input only in whitespace and key
@@ -135,18 +135,18 @@ All extensions are optional. An implementation declares what it supports; the ha
 
 | Extension ID | Schema | Spec | Test vectors | Issue | Description |
 |---|---|---|---|---|---|
-| `uacp-encryption` | `schema/extensions/uacp-encryption.schema.json` | `spec/extensions/uacp-encryption.md` | — | — | Legacy AES-256-GCM + Argon2id envelope (v0.5.0) |
-| `uacp-vault-envelope` | `schema/extensions/uacp-vault-envelope.schema.json` | `spec/extensions/uacp-vault-envelope.md` | `test-vectors/extensions/vault-envelope/` | #96 | Multi-recipient encrypted container for one or more UACP bundles; crypto-agnostic (algorithm identifiers, not fixed) |
-| `uacp-sync-event` | `schema/extensions/uacp-sync-event.schema.json` | `spec/extensions/uacp-sync-event.md` | `test-vectors/extensions/sync-event/` | #36 | Ed25519-signed event envelope with vector clock |
-| `uacp-identity-key` | `schema/extensions/uacp-identity-key.schema.json` | `spec/extensions/uacp-identity-key.md` | `test-vectors/extensions/identity-chain/` | #42 | Ed25519 identity key |
-| `uacp-device-registration` | `schema/extensions/uacp-device-registration.schema.json` | — | `test-vectors/extensions/identity-chain/` | #42 | Device registration + retirement |
-| `uacp-event-payload` | `schema/extensions/uacp-event-payload.schema.json` | `spec/extensions/uacp-event-payload.md` | `test-vectors/extensions/event-payload/` | #43 | AES-256-GCM encrypted event payload |
-| `uacp-vector-clock` | `schema/extensions/uacp-vector-clock.schema.json` | `spec/extensions/uacp-vector-clock.md` | (unit tests only) | #37 | Vector clock format + merge semantics |
-| `uacp-scope-identifier` | `schema/extensions/uacp-scope-identifier.schema.json` | `spec/extensions/uacp-scope-identifier.md` | `test-vectors/extensions/scope-identifier/` | #38 | Scope identifier with GovernanceAxes |
-| `uacp-member-set` | `schema/extensions/uacp-member-set.schema.json` | `spec/extensions/uacp-member-set.md` | `test-vectors/extensions/member-set/` | #39 | Scope membership + per-member scope-key encryption |
-| `uacp-promotion-event` | `schema/extensions/uacp-promotion-event.schema.json` | `spec/extensions/uacp-promotion-event.md` | `test-vectors/extensions/promotion-event/` | #40 | Content promotion into a scope |
-| `uacp-withdraw-event` | `schema/extensions/uacp-withdraw-event.schema.json` | `spec/extensions/uacp-withdraw-event.md` | `test-vectors/extensions/withdraw-event/` | #41 | Content withdrawal from a scope |
-| `uacp-audit-event` | `schema/extensions/uacp-audit-event.schema.json` | `spec/extensions/uacp-audit-event.md` | `test-vectors/extensions/audit-event/` | #44 | Audit event with SHA-256 hash-chain |
+| `uacp-encryption` | `schema/0.7.0/extensions/uacp-encryption.schema.json` | `spec/extensions/uacp-encryption.md` | — | — | Legacy AES-256-GCM + Argon2id envelope (v0.5.0) |
+| `uacp-vault-envelope` | `schema/0.7.0/extensions/uacp-vault-envelope.schema.json` | `spec/extensions/uacp-vault-envelope.md` | `test-vectors/extensions/vault-envelope/` | #96 | Multi-recipient encrypted container for one or more UACP bundles; crypto-agnostic (algorithm identifiers, not fixed) |
+| `uacp-sync-event` | `schema/0.7.0/extensions/uacp-sync-event.schema.json` | `spec/extensions/uacp-sync-event.md` | `test-vectors/extensions/sync-event/` | #36 | Ed25519-signed event envelope with vector clock |
+| `uacp-identity-key` | `schema/0.7.0/extensions/uacp-identity-key.schema.json` | `spec/extensions/uacp-identity-key.md` | `test-vectors/extensions/identity-chain/` | #42 | Ed25519 identity key |
+| `uacp-device-registration` | `schema/0.7.0/extensions/uacp-device-registration.schema.json` | — | `test-vectors/extensions/identity-chain/` | #42 | Device registration + retirement |
+| `uacp-event-payload` | `schema/0.7.0/extensions/uacp-event-payload.schema.json` | `spec/extensions/uacp-event-payload.md` | `test-vectors/extensions/event-payload/` | #43 | AES-256-GCM encrypted event payload |
+| `uacp-vector-clock` | `schema/0.7.0/extensions/uacp-vector-clock.schema.json` | `spec/extensions/uacp-vector-clock.md` | (unit tests only) | #37 | Vector clock format + merge semantics |
+| `uacp-scope-identifier` | `schema/0.7.0/extensions/uacp-scope-identifier.schema.json` | `spec/extensions/uacp-scope-identifier.md` | `test-vectors/extensions/scope-identifier/` | #38 | Scope identifier with GovernanceAxes |
+| `uacp-member-set` | `schema/0.7.0/extensions/uacp-member-set.schema.json` | `spec/extensions/uacp-member-set.md` | `test-vectors/extensions/member-set/` | #39 | Scope membership + per-member scope-key encryption |
+| `uacp-promotion-event` | `schema/0.7.0/extensions/uacp-promotion-event.schema.json` | `spec/extensions/uacp-promotion-event.md` | `test-vectors/extensions/promotion-event/` | #40 | Content promotion into a scope |
+| `uacp-withdraw-event` | `schema/0.7.0/extensions/uacp-withdraw-event.schema.json` | `spec/extensions/uacp-withdraw-event.md` | `test-vectors/extensions/withdraw-event/` | #41 | Content withdrawal from a scope |
+| `uacp-audit-event` | `schema/0.7.0/extensions/uacp-audit-event.schema.json` | `spec/extensions/uacp-audit-event.md` | `test-vectors/extensions/audit-event/` | #44 | Audit event with SHA-256 hash-chain |
 
 Implementations declare extensions via the top-level `extensions` array:
 

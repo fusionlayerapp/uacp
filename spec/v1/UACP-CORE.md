@@ -1,4 +1,4 @@
-# UACP Core Specification v0.6.0
+# UACP Core Specification v0.7.0
 
 **Universal AI Context Protocol (UACP) — Core Specification**
 
@@ -6,7 +6,7 @@
 > [ADR 0038](https://github.com/hn2/fusionlayer/blob/main/docs/decisions/0038-uacp-context-only-narrowing.md).
 > Operator/action shapes moved to [AAP](https://github.com/hn2/aap).
 > Capture provenance moved to [Capture-Manifest](https://github.com/hn2/capture-manifest).
-> Trace moved to UACP-Trace (separate draft, tracked in [#79](https://github.com/hn2/uacp/issues/79)).
+> Trace moved to UACP-Trace (separate draft, tracked in [#79](https://github.com/fusionlayerapp/uacp/issues/79)).
 
 The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **SHOULD**,
 **SHOULD NOT**, **RECOMMENDED**, **MAY**, and **OPTIONAL** in this document are to be

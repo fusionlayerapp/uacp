@@ -7,7 +7,7 @@ made until community governance is established.
 ## 1. Stewardship
 
 UACP was drafted by the FusionLayer team and is currently stewarded by them
-until the public repository (`github.com/hn2/uacp`) opens to external
+until the public repository (`github.com/fusionlayerapp/uacp`) opens to external
 contribution. Stewardship means:
 
 - Accepting and reviewing pull requests.

@@ -3,7 +3,7 @@
 **Status:** Optional extension  
 **Version:** 0.1.0  
 **Identifier:** `uacp-sync-event`  
-**Schema:** `schema/extensions/uacp-sync-event.schema.json`  
+**Schema:** `schema/0.7.0/extensions/uacp-sync-event.schema.json`  
 **Epic:** #35
 
 ---
@@ -155,7 +155,7 @@ Required fixtures:
 
 ## Related
 
-- Schema: `schema/extensions/uacp-sync-event.schema.json`
+- Schema: `schema/0.7.0/extensions/uacp-sync-event.schema.json`
 - Test vectors: `test-vectors/extensions/sync-event/`
 - Test file: `test/sync-event.test.js`
 - CONFORMANCE.md

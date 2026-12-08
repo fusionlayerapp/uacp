@@ -1,9 +1,9 @@
 # uacp-promotion-event — Promotion Event Extension
 
 **Status:** Optional extension  
-**Version:** 0.6.0  
+**Version:** 0.7.0  
 **Identifier:** `uacp-promotion-event`  
-**Schema:** `schema/extensions/uacp-promotion-event.schema.json`  
+**Schema:** `schema/0.7.0/extensions/uacp-promotion-event.schema.json`  
 **Tracking:** hn2/uacp#40
 
 ---
@@ -102,7 +102,7 @@ The `negative-01-missing-summary.json` fixture has `expected: "MISSING_SUMMARY"`
 
 ## Related
 
-- Schema: `schema/extensions/uacp-promotion-event.schema.json`
+- Schema: `schema/0.7.0/extensions/uacp-promotion-event.schema.json`
 - Test vectors: `test-vectors/extensions/promotion-event/`
 - Generation script: `scripts/generate-promotion-vectors.js`
 - Withdraw event: `spec/extensions/uacp-withdraw-event.md` (hn2/uacp#41)

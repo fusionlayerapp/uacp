@@ -64,12 +64,12 @@ A **Profile** is a named extension document that specifies additional fields and
 
 ### Example Profile Declaration
 
-Core UACP's root object is closed (`unevaluatedProperties: false` in `schema/conversation.schema.json`) — it only accepts the fields listed in §1 above. A Profile therefore cannot add `profile` or `x-*` keys at the document root; it MUST nest them inside the core `metadata` object, which is the schema's designated freeform extension point.
+Core UACP's root object is closed (`unevaluatedProperties: false` in `schema/0.7.0/conversation.schema.json`) — it only accepts the fields listed in §1 above. A Profile therefore cannot add `profile` or `x-*` keys at the document root; it MUST nest them inside the core `metadata` object, which is the schema's designated freeform extension point.
 
 ```json
 {
-  "$schema": "https://hn2.github.io/uacp/schema/0.6.0/conversation",
-  "uacp": "0.6.0",
+  "$schema": "https://fusionlayerapp.github.io/uacp/schema/0.7.0/conversation",
+  "uacp": "0.7.0",
   "id": "conv-001",
   "tool": "inkfold",
   "messages": [...],

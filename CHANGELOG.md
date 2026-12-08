@@ -1,5 +1,11 @@
 # UACP Changelog
 
+## v0.7.0 — 2026-12-08
+
+### Changed
+- Schema `$id` base moved from the hn2 owner to fusionlayerapp. The old identifiers remain valid for the previous version.
+- Published `0.6.0` schemas in `schema/*.schema.json` and `schema/extensions/*.schema.json` remain unchanged; `0.7.0` schemas live under `schema/0.7.0/` with `$id` base `https://fusionlayerapp.github.io/uacp/schema/0.7.0/`.
+
 ## [Unreleased] — UACP-Memory@1 lifecycle, topics, and profile linkage
 
 ### Added

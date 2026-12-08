@@ -4,9 +4,9 @@
 **Version:** 0.1.0  
 **Identifier:** `uacp-identity-chain`  
 **Schemas:**
-- `schema/extensions/uacp-identity-key.schema.json`
-- `schema/extensions/uacp-device-registration.schema.json`
-- `schema/extensions/uacp-device-retirement.schema.json`
+- `schema/0.7.0/extensions/uacp-identity-key.schema.json`
+- `schema/0.7.0/extensions/uacp-device-registration.schema.json`
+- `schema/0.7.0/extensions/uacp-device-retirement.schema.json`
 
 ---
 
@@ -171,9 +171,9 @@ Fixtures are JSON files with the following structure:
 
 ## Related
 
-- Schema: `schema/extensions/uacp-identity-key.schema.json`
-- Schema: `schema/extensions/uacp-device-registration.schema.json`
-- Schema: `schema/extensions/uacp-device-retirement.schema.json`
+- Schema: `schema/0.7.0/extensions/uacp-identity-key.schema.json`
+- Schema: `schema/0.7.0/extensions/uacp-device-registration.schema.json`
+- Schema: `schema/0.7.0/extensions/uacp-device-retirement.schema.json`
 - Test vectors: `test-vectors/extensions/identity-chain/`
 - Generation script: `scripts/generate-identity-chain-vectors.js`
 - Sync event spec: `spec/extensions/uacp-sync-event.md`

@@ -1,13 +1,13 @@
-# Unified AI Context Protocol (UACP) — Specification v0.6.0
+# Unified AI Context Protocol (UACP) — Specification v0.7.0
 
 [![npm version](https://img.shields.io/npm/v/uacp.svg)](https://www.npmjs.com/package/uacp)
-[![CI](https://github.com/hn2/uacp/actions/workflows/validate.yml/badge.svg)](https://github.com/hn2/uacp/actions)
+[![CI](https://github.com/fusionlayerapp/uacp/actions/workflows/validate.yml/badge.svg)](https://github.com/fusionlayerapp/uacp/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Spec version](https://img.shields.io/badge/spec-v0.6.0-brightgreen.svg)](docs/RELEASE-NOTES-v0.6.0.md)
+[![Spec version](https://img.shields.io/badge/spec-v0.7.0-brightgreen.svg)](CHANGELOG.md)
 
 **Vendor-neutral conversation format. Adopted by FusionLayer engine.**
 
-UACP Core v0.6.0 — vendor-neutral conversation format. Optional encryption envelope extension (`uacp-encryption`) for interoperable encrypted interchange.
+UACP Core v0.7.0 — vendor-neutral conversation format. Optional encryption envelope extension (`uacp-encryption`) for interoperable encrypted interchange.
 
 
 Relationship and boundary guidance with ACP: [docs/ACP-UACP-RELATIONSHIP.md](docs/ACP-UACP-RELATIONSHIP.md)
@@ -48,7 +48,7 @@ A UACP conversation is a JSON object:
 
 ```json
 {
-  "uacp": "0.6.0",
+  "uacp": "0.7.0",
   "id": "conv_a1b2c3d4",
   "tool": "chatgpt",
   "model": "gpt-4o",
@@ -301,7 +301,7 @@ Encryption at rest or in transit is an optional capability, not a core requireme
 
 For implementations that want an interoperable encryption envelope, UACP provides the `uacp-encryption` extension:
 
-- Schema: `schema/extensions/uacp-encryption.schema.json`
+- Schema: `schema/0.7.0/extensions/uacp-encryption.schema.json`
 - Spec: [`spec/extensions/uacp-encryption.md`](spec/extensions/uacp-encryption.md)
 - Test vectors: `test-vectors/extensions/encryption/`
 
@@ -309,7 +309,7 @@ The extension defines an AES-256-GCM sealed wrapper with Argon2id+HKDF key deriv
 
 For multi-recipient sharing of one or more bundles under a single shared key (rather than one passphrase-derived key per conversation), UACP provides the `uacp-vault-envelope` extension:
 
-- Schema: `schema/extensions/uacp-vault-envelope.schema.json`
+- Schema: `schema/0.7.0/extensions/uacp-vault-envelope.schema.json`
 - Spec: [`spec/extensions/uacp-vault-envelope.md`](spec/extensions/uacp-vault-envelope.md)
 - Test vectors: `test-vectors/extensions/vault-envelope/`
 
@@ -340,7 +340,7 @@ For tools that support structured context (MCP, system prompts):
 
 ```json
 {
-  "uacp_context": "0.6.0",
+  "uacp_context": "0.7.0",
   "injected_at": "2026-04-16T10:00:00Z",
   "conversations": [
     {
@@ -364,7 +364,7 @@ A UACP export is a `.uacp.json` file containing an array of conversations:
 
 ```json
 {
-  "uacp_export": "0.6.0",
+  "uacp_export": "0.7.0",
   "exported_at": "2026-04-16T12:00:00Z",
   "source": "my-tool-name",
   "conversations": [
@@ -460,12 +460,12 @@ Implementations declare which optional extensions they use via the top-level `ex
 
 | Extension | Schema | Spec | Description |
 |-----------|--------|------|-------------|
-| `uacp-encryption` | `schema/extensions/uacp-encryption.schema.json` | [`spec/extensions/uacp-encryption.md`](spec/extensions/uacp-encryption.md) | AES-256-GCM envelope for encrypting conversation objects |
-| `uacp-vault-envelope` | `schema/extensions/uacp-vault-envelope.schema.json` | [`spec/extensions/uacp-vault-envelope.md`](spec/extensions/uacp-vault-envelope.md) | Multi-recipient encrypted container for one or more UACP bundles; crypto-agnostic algorithm identifiers |
+| `uacp-encryption` | `schema/0.7.0/extensions/uacp-encryption.schema.json` | [`spec/extensions/uacp-encryption.md`](spec/extensions/uacp-encryption.md) | AES-256-GCM envelope for encrypting conversation objects |
+| `uacp-vault-envelope` | `schema/0.7.0/extensions/uacp-vault-envelope.schema.json` | [`spec/extensions/uacp-vault-envelope.md`](spec/extensions/uacp-vault-envelope.md) | Multi-recipient encrypted container for one or more UACP bundles; crypto-agnostic algorithm identifiers |
 
 ```json
 {
-  "uacp": "0.6.0",
+  "uacp": "0.7.0",
   "id": "conv_abc",
   "tool": "my-tool",
   "extensions": ["uacp-encryption"],
@@ -761,13 +761,13 @@ UACP conversations captured from MCP-enabled tools (Claude Code, Continue.dev) S
 
 ---
 
-## Appendix A: Full Example (v0.6.0)
+## Appendix A: Full Example (v0.7.0)
 
 This example uses branching (§2.1), extended thinking (§2.2), citations (§2.3), an artifact (§2.4), and the expanded model field (§2.6).
 
 ```json
 {
-  "uacp": "0.6.0",
+  "uacp": "0.7.0",
   "id": "conv_2026042101",
   "tool": "claude-code",
   "model": { "id": "claude-sonnet-4-6", "provider": "anthropic", "snapshot_date": "2026-04-21" },
@@ -837,9 +837,9 @@ This example uses branching (§2.1), extended thinking (§2.2), citations (§2.3
 
 ---
 
-*UACP Spec v0.6.0 - Draft*
+*UACP Spec v0.7.0 - Draft*
 *Community specification — see GOVERNANCE.md*
-*Created: 2026-04-17 | Updated: 2026-06-23 (v0.6.0)*
+*Created: 2026-04-17 | Updated: 2026-12-08 (v0.7.0)*
 
 ## Context-sharing primitives
 

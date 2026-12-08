@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Spec discussions
-    url: https://github.com/hn2/uacp/discussions
+    url: https://github.com/fusionlayerapp/uacp/discussions
     about: Open-ended questions, proposals, and discussion before filing a structured issue.

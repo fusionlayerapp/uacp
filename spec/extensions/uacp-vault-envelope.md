@@ -3,8 +3,8 @@
 **Status:** Optional extension
 **Version:** 1.0.0
 **Identifier:** `uacp-vault-envelope`
-**Schema:** `schema/extensions/uacp-vault-envelope.schema.json`
-**Schema identifier:** `https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-vault-envelope`
+**Schema:** `schema/0.7.0/extensions/uacp-vault-envelope.schema.json`
+**Schema identifier:** `https://fusionlayerapp.github.io/uacp/schema/0.7.0/extensions/uacp-vault-envelope`
 **Issue:** #96
 
 ---
@@ -137,13 +137,13 @@ Three divergences surfaced while cross-checking this document against the PAL va
 | L2 | No requirement. |
 | L3 | No requirement. |
 
-Like `uacp-encryption`, this extension is not required for any core conformance level. If an implementation emits `uacp-vault-envelope` documents, they MUST satisfy the field requirements above and validate against `schema/extensions/uacp-vault-envelope.schema.json`.
+Like `uacp-encryption`, this extension is not required for any core conformance level. If an implementation emits `uacp-vault-envelope` documents, they MUST satisfy the field requirements above and validate against `schema/0.7.0/extensions/uacp-vault-envelope.schema.json`.
 
 ---
 
 ## Related
 
-- Schema: `schema/extensions/uacp-vault-envelope.schema.json`
+- Schema: `schema/0.7.0/extensions/uacp-vault-envelope.schema.json`
 - Test vectors: `test-vectors/extensions/vault-envelope/`
 - Sibling extension: `spec/extensions/uacp-encryption.md` (single-conversation, passphrase-based envelope)
 - Sibling extension: `spec/extensions/uacp-member-set.md` (a different, more prescriptive X25519 per-member key-wrap construction — an example of the trade-off this extension deliberately avoids by staying algorithm-agnostic)

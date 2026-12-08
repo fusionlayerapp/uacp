@@ -1,11 +1,11 @@
 # uacp-event-payload — Encryption Envelope for Sync-Event Payloads
 
 **Status:** Optional extension  
-**Version:** 0.6.0  
+**Version:** 0.7.0  
 **Epic:** #35  
 **Architecture references:** §4.2, §11  
-**Schema:** `schema/extensions/uacp-event-payload.schema.json`  
-**Schema identifier:** `https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-event-payload`
+**Schema:** `schema/0.7.0/extensions/uacp-event-payload.schema.json`  
+**Schema identifier:** `https://fusionlayerapp.github.io/uacp/schema/0.7.0/extensions/uacp-event-payload`
 
 ---
 
@@ -168,10 +168,10 @@ Even without pre-decryption checking, a mismatched AAD will cause GCM tag verifi
 
 ## Related
 
-- Schema: `schema/extensions/uacp-event-payload.schema.json`
+- Schema: `schema/0.7.0/extensions/uacp-event-payload.schema.json`
 - Test vectors: `test-vectors/extensions/event-payload/`
 - Generation script: `scripts/generate-event-payload-vectors.js`
-- Older conversation-level encryption: `schema/extensions/uacp-encryption.schema.json`
+- Older conversation-level encryption: `schema/0.7.0/extensions/uacp-encryption.schema.json`
 - Member-set key distribution: issue #39
 - Sync event format: `spec/extensions/uacp-sync-event.md`
 - `CONFORMANCE.md`

@@ -12,7 +12,7 @@ body:
     attributes:
       label: Affected version
       description: The UACP version this change targets.
-      value: "v0.6.0"
+      value: "v0.7.0"
     validations:
       required: true
   - type: textarea

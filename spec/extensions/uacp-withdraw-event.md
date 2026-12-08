@@ -1,9 +1,9 @@
 # uacp-withdraw-event — Withdraw Event Extension
 
 **Status:** Optional extension  
-**Version:** 0.6.0  
+**Version:** 0.7.0  
 **Identifier:** `uacp-withdraw-event`  
-**Schema:** `schema/extensions/uacp-withdraw-event.schema.json`  
+**Schema:** `schema/0.7.0/extensions/uacp-withdraw-event.schema.json`  
 **Tracking:** hn2/uacp#41
 
 ---
@@ -94,7 +94,7 @@ Withdrawal cannot remove events from logs of **existing subscribers** who have a
 
 ## Related
 
-- Schema: `schema/extensions/uacp-withdraw-event.schema.json`
+- Schema: `schema/0.7.0/extensions/uacp-withdraw-event.schema.json`
 - Test vectors: `test-vectors/extensions/withdraw-event/`
 - Generation script: `scripts/generate-withdraw-vectors.js`
 - Promotion event: `spec/extensions/uacp-promotion-event.md` (hn2/uacp#40)

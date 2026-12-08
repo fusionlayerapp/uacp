@@ -59,60 +59,52 @@ function validateMemoryProfile(body) {
     : []
 }
 
+const DEFAULT_SCHEMA_BASE = 'https://fusionlayerapp.github.io/uacp/schema/0.7.0'
+const PREVIOUS_SCHEMA_BASE = 'https://hn2.github.io/uacp/schema/0.6.0'
+
+function schemaBaseForVersion(version) {
+  if (version === '0.6.0') return PREVIOUS_SCHEMA_BASE
+  return DEFAULT_SCHEMA_BASE
+}
+
 function readJson(p) {
   return JSON.parse(fs.readFileSync(p, 'utf8'))
 }
 
+function addSchemasFromDir(ajv, dir) {
+  if (!fs.existsSync(dir)) return
+  for (const name of fs.readdirSync(dir)) {
+    if (!name.endsWith('.schema.json')) continue
+    const schema = readJson(path.join(dir, name))
+    if (schema['$id']) ajv.addSchema(schema, schema['$id'])
+  }
+}
+
 function loadSchemas() {
   const schemaDir = path.resolve(__dirname, 'schema')
-  const extSchemaDir = path.join(schemaDir, 'extensions')
-  const kindSchemaDir = path.join(schemaDir, 'v1', 'kinds')
-  const contextSchemaDir = path.join(schemaDir, 'v1', 'context-sharing')
   const ajv = new Ajv({ strict: false, allErrors: true })
   addFormats(ajv)
 
-  for (const name of fs.readdirSync(schemaDir)) {
-    if (!name.endsWith('.schema.json')) continue
-    const schema = readJson(path.join(schemaDir, name))
-    if (schema['$id']) ajv.addSchema(schema, schema['$id'])
-  }
-
-  if (fs.existsSync(extSchemaDir)) {
-    for (const name of fs.readdirSync(extSchemaDir)) {
-      if (!name.endsWith('.schema.json')) continue
-      const schema = readJson(path.join(extSchemaDir, name))
-      if (schema['$id']) ajv.addSchema(schema, schema['$id'])
-    }
-  }
-
-  if (fs.existsSync(kindSchemaDir)) {
-    for (const name of fs.readdirSync(kindSchemaDir)) {
-      if (!name.endsWith('.schema.json')) continue
-      const schema = readJson(path.join(kindSchemaDir, name))
-      if (schema['$id']) ajv.addSchema(schema, schema['$id'])
-    }
-  }
-
-  if (fs.existsSync(contextSchemaDir)) {
-    for (const name of fs.readdirSync(contextSchemaDir)) {
-      if (!name.endsWith('.schema.json')) continue
-      const schema = readJson(path.join(contextSchemaDir, name))
-      if (schema['$id']) ajv.addSchema(schema, schema['$id'])
-    }
-  }
+  addSchemasFromDir(ajv, schemaDir)
+  addSchemasFromDir(ajv, path.join(schemaDir, 'extensions'))
+  addSchemasFromDir(ajv, path.join(schemaDir, '0.7.0'))
+  addSchemasFromDir(ajv, path.join(schemaDir, '0.7.0', 'extensions'))
+  addSchemasFromDir(ajv, path.join(schemaDir, 'v1', 'kinds'))
+  addSchemasFromDir(ajv, path.join(schemaDir, 'v1', 'context-sharing'))
 
   return ajv
 }
 
-function detectSchemaId(doc) {
+function detectSchemaId(doc, version) {
+  const base = schemaBaseForVersion(version)
   if (doc && typeof doc.uacp_encrypted === 'string') {
-    return 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-encryption'
+    return `${base}/extensions/uacp-encryption`
   }
   if (doc && typeof doc.uacp_export === 'string') {
-    return 'https://hn2.github.io/uacp/schema/0.6.0/export'
+    return `${base}/export`
   }
   if (doc && typeof doc.uacp_vault_envelope === 'string') {
-    return 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-vault-envelope'
+    return `${base}/extensions/uacp-vault-envelope`
   }
   // A generic kind+body artifact envelope (memory, persona, pack, etc. — see
   // schema/v1/kinds/) is not a chat conversation: it has no `messages` array
@@ -127,7 +119,7 @@ function detectSchemaId(doc) {
   if (doc && typeof doc.kind === 'string' && doc.body !== undefined) {
     return null
   }
-  return 'https://hn2.github.io/uacp/schema/0.6.0/conversation'
+  return `${base}/conversation`
 }
 
 function detectKindSchemaId(doc) {
@@ -140,44 +132,45 @@ function detectKindSchemaId(doc) {
 // Extension fixture format: { fixture_id, ..., expected } — used by extension test vectors.
 // Each fixture uses a distinct field name to identify the schema target.
 // Any expected value other than "valid" is treated as an expected schema failure.
-function resolveExtensionFixture(doc) {
+function resolveExtensionFixture(doc, version) {
   if (!doc || typeof doc.fixture_id !== 'string') return null
+  const base = schemaBaseForVersion(version)
   // Only treat as schema failure if explicitly marked as schema error or a known schema-level error code.
   // Semantic error codes (INVALID_SIGNATURE, DECRYPT_FAILED, etc.) pass schema validation.
   const SCHEMA_FAIL_CODES = new Set(['invalid', 'schema_error', 'UNKNOWN_ROLE', 'UNKNOWN_AXIS_VALUE', 'MISSING_AXIS', 'INVALID_SCOPE_ID'])
   const expectInvalid = SCHEMA_FAIL_CODES.has(doc.expected)
   if (doc.event && typeof doc.event === 'object') {
-    return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-sync-event', target: doc.event, expectInvalid }
+    return { schemaId: `${base}/extensions/uacp-sync-event`, target: doc.event, expectInvalid }
   }
   if (Array.isArray(doc.registrations) && doc.registrations.length > 0) {
-    return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-device-registration', target: doc.registrations[0], expectInvalid }
+    return { schemaId: `${base}/extensions/uacp-device-registration`, target: doc.registrations[0], expectInvalid }
   }
   if (Array.isArray(doc.identity_keys) && doc.identity_keys.length > 0) {
-    return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-identity-key', target: doc.identity_keys[0], expectInvalid }
+    return { schemaId: `${base}/extensions/uacp-identity-key`, target: doc.identity_keys[0], expectInvalid }
   }
   if (doc.payload && typeof doc.payload === 'object' && doc.payload.algorithm) {
-    return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-event-payload', target: doc.payload, expectInvalid }
+    return { schemaId: `${base}/extensions/uacp-event-payload`, target: doc.payload, expectInvalid }
   }
   if (doc.clocks && Array.isArray(doc.clocks) && doc.clocks.length > 0) {
-    return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-vector-clock', target: doc.clocks[0], expectInvalid }
+    return { schemaId: `${base}/extensions/uacp-vector-clock`, target: doc.clocks[0], expectInvalid }
   }
   if (doc.member_set && typeof doc.member_set === 'object') {
-    return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-member-set', target: doc.member_set, expectInvalid }
+    return { schemaId: `${base}/extensions/uacp-member-set`, target: doc.member_set, expectInvalid }
   }
   if (Array.isArray(doc.member_sets) && doc.member_sets.length > 0) {
-    return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-member-set', target: doc.member_sets[0], expectInvalid }
+    return { schemaId: `${base}/extensions/uacp-member-set`, target: doc.member_sets[0], expectInvalid }
   }
   if (Array.isArray(doc.scopes) && doc.scopes.length > 0) {
-    return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-scope-identifier', target: doc.scopes[0], expectInvalid }
+    return { schemaId: `${base}/extensions/uacp-scope-identifier`, target: doc.scopes[0], expectInvalid }
   }
   if (doc.promotion && typeof doc.promotion === 'object') {
-    return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-promotion-event', target: doc.promotion, expectInvalid }
+    return { schemaId: `${base}/extensions/uacp-promotion-event`, target: doc.promotion, expectInvalid }
   }
   if (doc.withdraw && typeof doc.withdraw === 'object') {
-    return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-withdraw-event', target: doc.withdraw, expectInvalid }
+    return { schemaId: `${base}/extensions/uacp-withdraw-event`, target: doc.withdraw, expectInvalid }
   }
   if (doc.audit_event && typeof doc.audit_event === 'object') {
-    return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-audit-event', target: doc.audit_event, expectInvalid }
+    return { schemaId: `${base}/extensions/uacp-audit-event`, target: doc.audit_event, expectInvalid }
   }
   return null
 }
@@ -422,4 +415,14 @@ function main() {
   process.exit(failed ? 1 : 0)
 }
 
-main()
+if (require.main === module) {
+  main()
+}
+
+module.exports = {
+  DEFAULT_SCHEMA_BASE,
+  PREVIOUS_SCHEMA_BASE,
+  loadSchemas,
+  detectSchemaId,
+  resolveExtensionFixture,
+}
