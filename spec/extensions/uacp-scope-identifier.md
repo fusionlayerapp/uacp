@@ -1,8 +1,8 @@
 # UACP Extension: Scope Identifier
 
 **Status:** Draft  
-**Version:** 0.6.0  
-**Schema ID:** `https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-scope-identifier`
+**Version:** 0.7.0  
+**Schema ID:** `https://fusionlayerapp.github.io/uacp/schema/0.7.0/extensions/uacp-scope-identifier`
 
 ---
 

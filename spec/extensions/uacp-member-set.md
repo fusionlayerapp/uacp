@@ -1,9 +1,9 @@
 # uacp-member-set — Member Set and Scope Key Envelope Extension
 
 **Status:** Optional extension  
-**Version:** 0.6.0  
+**Version:** 0.7.0  
 **Identifier:** `uacp-member-set`  
-**Schema:** `schema/extensions/uacp-member-set.schema.json`
+**Schema:** `schema/0.7.0/extensions/uacp-member-set.schema.json`
 
 ---
 
@@ -155,7 +155,7 @@ When any membership change occurs (member added, removed, or role changed):
 
 ## Related
 
-- Schema: `schema/extensions/uacp-member-set.schema.json`
+- Schema: `schema/0.7.0/extensions/uacp-member-set.schema.json`
 - Test vectors: `test-vectors/extensions/member-set/`
 - Generation script: `scripts/generate-member-set-vectors.js`
 - CONFORMANCE.md

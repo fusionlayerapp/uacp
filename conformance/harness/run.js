@@ -19,88 +19,81 @@ const REPO_ROOT = path.resolve(__dirname, '..', '..')
 const VECTORS_DIR = path.join(REPO_ROOT, 'test-vectors')
 const SCHEMA_DIR = path.join(REPO_ROOT, 'schema')
 
+const DEFAULT_SCHEMA_BASE = 'https://fusionlayerapp.github.io/uacp/schema/0.7.0'
+const PREVIOUS_SCHEMA_BASE = 'https://hn2.github.io/uacp/schema/0.6.0'
+
+function schemaBaseForVersion(version) {
+  if (version === '0.6.0') return PREVIOUS_SCHEMA_BASE
+  return DEFAULT_SCHEMA_BASE
+}
+
+function addSchemasFromDir(ajv, dir) {
+  if (!fs.existsSync(dir)) return
+  for (const name of fs.readdirSync(dir)) {
+    if (!name.endsWith('.schema.json')) continue
+    const schema = JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'))
+    if (schema['$id']) ajv.addSchema(schema, schema['$id'])
+  }
+}
+
 // --- Schema loading ---
 function loadAjv() {
   const ajv = new Ajv({ strict: false, allErrors: true })
   addFormats(ajv)
 
-  for (const name of fs.readdirSync(SCHEMA_DIR)) {
-    if (!name.endsWith('.schema.json')) continue
-    const schema = JSON.parse(fs.readFileSync(path.join(SCHEMA_DIR, name), 'utf8'))
-    if (schema['$id']) ajv.addSchema(schema, schema['$id'])
-  }
-
-  const extSchemaDir = path.join(SCHEMA_DIR, 'extensions')
-  if (fs.existsSync(extSchemaDir)) {
-    for (const name of fs.readdirSync(extSchemaDir)) {
-      if (!name.endsWith('.schema.json')) continue
-      const schema = JSON.parse(fs.readFileSync(path.join(extSchemaDir, name), 'utf8'))
-      if (schema['$id']) ajv.addSchema(schema, schema['$id'])
-    }
-  }
-
-  const kindSchemaDir = path.join(SCHEMA_DIR, 'v1', 'kinds')
-  if (fs.existsSync(kindSchemaDir)) {
-    for (const name of fs.readdirSync(kindSchemaDir)) {
-      if (!name.endsWith('.schema.json')) continue
-      const schema = JSON.parse(fs.readFileSync(path.join(kindSchemaDir, name), 'utf8'))
-      if (schema['$id']) ajv.addSchema(schema, schema['$id'])
-    }
-  }
-
-  const contextSchemaDir = path.join(SCHEMA_DIR, 'v1', 'context-sharing')
-  if (fs.existsSync(contextSchemaDir)) {
-    for (const name of fs.readdirSync(contextSchemaDir)) {
-      if (!name.endsWith('.schema.json')) continue
-      const schema = JSON.parse(fs.readFileSync(path.join(contextSchemaDir, name), 'utf8'))
-      if (schema['$id']) ajv.addSchema(schema, schema['$id'])
-    }
-  }
+  addSchemasFromDir(ajv, SCHEMA_DIR)
+  addSchemasFromDir(ajv, path.join(SCHEMA_DIR, 'extensions'))
+  addSchemasFromDir(ajv, path.join(SCHEMA_DIR, '0.7.0'))
+  addSchemasFromDir(ajv, path.join(SCHEMA_DIR, '0.7.0', 'extensions'))
+  addSchemasFromDir(ajv, path.join(SCHEMA_DIR, 'v1', 'kinds'))
+  addSchemasFromDir(ajv, path.join(SCHEMA_DIR, 'v1', 'context-sharing'))
 
   return ajv
 }
 
-function detectSchemaId(doc) {
-  if (doc && typeof doc.uacp_encrypted === 'string') return 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-encryption'
-  if (doc && typeof doc.uacp_export === 'string') return 'https://hn2.github.io/uacp/schema/0.6.0/export'
-  if (doc && typeof doc.uacp_vault_envelope === 'string') return 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-vault-envelope'
-  return 'https://hn2.github.io/uacp/schema/0.6.0/conversation'
+function detectSchemaId(doc, version) {
+  const base = schemaBaseForVersion(version)
+  if (doc && typeof doc.uacp_encrypted === 'string') return `${base}/extensions/uacp-encryption`
+  if (doc && typeof doc.uacp_export === 'string') return `${base}/export`
+  if (doc && typeof doc.uacp_vault_envelope === 'string') return `${base}/extensions/uacp-vault-envelope`
+  return `${base}/conversation`
 }
 
-function resolveValidationTarget(doc, ajv) {
+function resolveValidationTarget(doc, ajv, version) {
+  const base = schemaBaseForVersion(version)
   if (doc && typeof doc.fixture_id === 'string') {
     if (doc.event && typeof doc.event === 'object') {
-      return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-sync-event', target: doc.event }
+      return { schemaId: `${base}/extensions/uacp-sync-event`, target: doc.event }
     }
     if (Array.isArray(doc.registrations) && doc.registrations.length > 0) {
-      return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-device-registration', target: doc.registrations[0] }
+      return { schemaId: `${base}/extensions/uacp-device-registration`, target: doc.registrations[0] }
     }
     if (Array.isArray(doc.identity_keys) && doc.identity_keys.length > 0) {
-      return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-identity-key', target: doc.identity_keys[0] }
+      return { schemaId: `${base}/extensions/uacp-identity-key`, target: doc.identity_keys[0] }
     }
     if (doc.payload && typeof doc.payload === 'object' && doc.payload.algorithm) {
-      return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-event-payload', target: doc.payload }
+      return { schemaId: `${base}/extensions/uacp-event-payload`, target: doc.payload }
     }
     if (doc.clocks && Array.isArray(doc.clocks) && doc.clocks.length > 0) {
-      return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-vector-clock', target: doc.clocks[0] }
+      return { schemaId: `${base}/extensions/uacp-vector-clock`, target: doc.clocks[0] }
     }
     if (Array.isArray(doc.scopes) && doc.scopes.length > 0) {
-      return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-scope-identifier', target: doc.scopes[0] }
+      return { schemaId: `${base}/extensions/uacp-scope-identifier`, target: doc.scopes[0] }
     }
     if (doc.member_set && typeof doc.member_set === 'object') {
-      return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-member-set', target: doc.member_set }
+      return { schemaId: `${base}/extensions/uacp-member-set`, target: doc.member_set }
     }
     if (Array.isArray(doc.member_sets) && doc.member_sets.length > 0) {
-      return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-member-set', target: doc.member_sets[0] }
+      return { schemaId: `${base}/extensions/uacp-member-set`, target: doc.member_sets[0] }
     }
     if (doc.promotion && typeof doc.promotion === 'object') {
-      return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-promotion-event', target: doc.promotion }
+      return { schemaId: `${base}/extensions/uacp-promotion-event`, target: doc.promotion }
     }
     if (doc.withdraw && typeof doc.withdraw === 'object') {
-      return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-withdraw-event', target: doc.withdraw }
+      return { schemaId: `${base}/extensions/uacp-withdraw-event`, target: doc.withdraw }
     }
     if (doc.audit_event && typeof doc.audit_event === 'object') {
-      return { schemaId: 'https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-audit-event', target: doc.audit_event }
+      return { schemaId: `${base}/extensions/uacp-audit-event`, target: doc.audit_event }
     }
   }
   // A generic kind+body artifact envelope (memory, persona, pack, etc.) is not
@@ -112,7 +105,7 @@ function resolveValidationTarget(doc, ajv) {
       return { schemaId: kindSchemaId, target: doc.body }
     }
   }
-  return { schemaId: detectSchemaId(doc), target: doc }
+  return { schemaId: detectSchemaId(doc, version), target: doc }
 }
 
 function validateDoc(ajv, doc) {

@@ -1,6 +1,6 @@
 # UACP Audit Event — Normative Specification
 
-**Schema ID:** `https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-audit-event`  
+**Schema ID:** `https://fusionlayerapp.github.io/uacp/schema/0.7.0/extensions/uacp-audit-event`  
 **Status:** Draft  
 **Issue:** hn2/uacp#44
 

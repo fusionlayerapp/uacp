@@ -6,7 +6,7 @@ This file tracks independently-verified UACP implementations. To register your i
 
 ```bash
 # Clone this repo
-git clone https://github.com/hn2/uacp.git
+git clone https://github.com/fusionlayerapp/uacp.git
 cd uacp
 npm install
 

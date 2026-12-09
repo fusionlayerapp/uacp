@@ -2,7 +2,7 @@
 
 **Status:** Draft  
 **Extension ID:** `uacp-vector-clock`  
-**Schema:** `https://hn2.github.io/uacp/schema/0.6.0/extensions/uacp-vector-clock`
+**Schema:** `https://fusionlayerapp.github.io/uacp/schema/0.7.0/extensions/uacp-vector-clock`
 
 ---
 

@@ -1,6 +1,6 @@
 {
   "name": "uacp",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Unified AI Context Protocol — Normative Specification, Schemas, and Conformance Vectors",
   "type": "commonjs",
   "license": "SEE LICENSE IN LICENSE",
