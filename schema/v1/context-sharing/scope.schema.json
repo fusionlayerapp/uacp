@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://hn2.github.io/uacp/schema/v1/context-sharing/scope",
+  "$id": "https://fusionlayerapp.github.io/uacp/schema/v1/context-sharing/scope",
   "title": "UACP Scope",
   "description": "Groups artifacts and events under a governance policy. Identified by a stable scope_id.",
   "type": "object",

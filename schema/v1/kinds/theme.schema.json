@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://hn2.github.io/uacp/schema/v1/kinds/theme",
+  "$id": "https://fusionlayerapp.github.io/uacp/schema/v1/kinds/theme",
   "title": "UACP Theme Body",
   "description": "Body schema for the theme artifact kind — visual or tonal configuration for an AI tool's interface.",
   "type": "object",

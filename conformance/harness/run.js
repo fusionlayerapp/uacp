@@ -100,7 +100,7 @@ function resolveValidationTarget(doc, ajv, version) {
   // a chat conversation and must be validated against its own kind schema,
   // not the conversation schema — see fusionlayerapp/uacp#102.
   if (doc && typeof doc.kind === 'string' && doc.body !== undefined) {
-    const kindSchemaId = `https://hn2.github.io/uacp/schema/v1/kinds/${doc.kind}`
+    const kindSchemaId = `https://fusionlayerapp.github.io/uacp/schema/v1/kinds/${doc.kind}`
     if (ajv.getSchema(kindSchemaId)) {
       return { schemaId: kindSchemaId, target: doc.body }
     }

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://hn2.github.io/uacp/schema/v1/context-sharing/signed-event-envelope",
+  "$id": "https://fusionlayerapp.github.io/uacp/schema/v1/context-sharing/signed-event-envelope",
   "title": "UACP Signed Event Envelope",
   "description": "Canonical envelope for signed context-sharing events. Transports event payloads between devices and scopes with integrity and replay protection.",
   "type": "object",

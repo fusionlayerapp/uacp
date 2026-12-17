@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://hn2.github.io/uacp/schema/v1/kinds/persona",
+  "$id": "https://fusionlayerapp.github.io/uacp/schema/v1/kinds/persona",
   "title": "UACP Persona Body",
   "description": "Body schema for the persona artifact kind — an AI identity, voice, and behavioral configuration.",
   "type": "object",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://hn2.github.io/uacp/schema/v1/context-sharing/scope-key-envelope",
+  "$id": "https://fusionlayerapp.github.io/uacp/schema/v1/context-sharing/scope-key-envelope",
   "title": "UACP Scope Key Envelope",
   "description": "Envelope used to distribute and rotate symmetric scope keys.",
   "type": "object",

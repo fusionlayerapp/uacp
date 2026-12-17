@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://hn2.github.io/uacp/schema/v1/kinds/policy",
+  "$id": "https://fusionlayerapp.github.io/uacp/schema/v1/kinds/policy",
   "title": "UACP Policy Body",
   "description": "Body schema for the policy artifact kind — a hard constraint that an AI system must enforce.",
   "type": "object",

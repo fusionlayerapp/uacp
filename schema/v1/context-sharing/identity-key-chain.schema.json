@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://hn2.github.io/uacp/schema/v1/context-sharing/identity-key-chain",
+  "$id": "https://fusionlayerapp.github.io/uacp/schema/v1/context-sharing/identity-key-chain",
   "title": "UACP Identity Key Chain Record",
   "description": "Identity and device key chain record for context sharing.",
   "type": "object",
