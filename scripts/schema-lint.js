@@ -52,6 +52,18 @@ checkDir(path.join(currentDir, 'extensions'), currentVersion, `https://fusionlay
 checkDir(SCHEMA_DIR, '0.6.0', 'https://hn2.github.io/uacp/schema/0.6.0/', 'schema (0.6.0)')
 checkDir(path.join(SCHEMA_DIR, 'extensions'), '0.6.0', 'https://hn2.github.io/uacp/schema/0.6.0/extensions/', 'schema/extensions (0.6.0)')
 
+const V1_BASE = 'https://fusionlayerapp.github.io/uacp/schema/v1/'
+for (const sub of ['kinds', 'context-sharing']) {
+  const dir = path.join(SCHEMA_DIR, 'v1', sub)
+  for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.schema.json')).sort()) {
+    const id = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'))['$id'] ?? ''
+    if (!id.startsWith(`${V1_BASE}${sub}/`)) {
+      console.error(`ERROR schema/v1/${sub}/${file}: $id must start with ${V1_BASE}${sub}/ — got: ${id}`)
+      errors++
+    }
+  }
+}
+
 if (errors) {
   process.exit(1)
 } else {

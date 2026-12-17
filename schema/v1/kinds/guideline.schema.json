@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://hn2.github.io/uacp/schema/v1/kinds/guideline",
+  "$id": "https://fusionlayerapp.github.io/uacp/schema/v1/kinds/guideline",
   "title": "UACP Guideline Body",
   "description": "Body schema for the guideline artifact kind — a soft instruction or style preference.",
   "type": "object",

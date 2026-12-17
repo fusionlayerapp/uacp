@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://hn2.github.io/uacp/schema/v1/kinds/trace",
+  "$id": "https://fusionlayerapp.github.io/uacp/schema/v1/kinds/trace",
   "title": "UACP Trace Body",
   "description": "Body schema for the trace artifact kind — operational telemetry for a single AI tool invocation.",
   "type": "object",

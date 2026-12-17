@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://hn2.github.io/uacp/schema/v1/kinds/memory",
+  "$id": "https://fusionlayerapp.github.io/uacp/schema/v1/kinds/memory",
   "title": "UACP Memory Body",
   "description": "Body schema for the memory artifact kind — a single persistent fact, preference, or piece of recalled context about a user.",
   "type": "object",

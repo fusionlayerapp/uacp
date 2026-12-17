@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://hn2.github.io/uacp/schema/v1/kinds/source",
+  "$id": "https://fusionlayerapp.github.io/uacp/schema/v1/kinds/source",
   "title": "UACP Source Body",
   "description": "Body schema for the source artifact kind — a citation or reference material.",
   "type": "object",

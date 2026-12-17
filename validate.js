@@ -124,7 +124,7 @@ function detectSchemaId(doc, version) {
 
 function detectKindSchemaId(doc) {
   if (doc && typeof doc.kind === 'string' && doc.body !== undefined) {
-    return `https://hn2.github.io/uacp/schema/v1/kinds/${doc.kind}`
+    return `https://fusionlayerapp.github.io/uacp/schema/v1/kinds/${doc.kind}`
   }
   return null
 }
@@ -188,9 +188,9 @@ const CONTEXT_SHARING_KINDS = new Set([
 
 function resolveVectorSchemaId(kindSchema) {
   if (CONTEXT_SHARING_KINDS.has(kindSchema)) {
-    return `https://hn2.github.io/uacp/schema/v1/context-sharing/${kindSchema}`
+    return `https://fusionlayerapp.github.io/uacp/schema/v1/context-sharing/${kindSchema}`
   }
-  return `https://hn2.github.io/uacp/schema/v1/kinds/${kindSchema}`
+  return `https://fusionlayerapp.github.io/uacp/schema/v1/kinds/${kindSchema}`
 }
 
 function collectVectors(args) {

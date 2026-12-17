@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://hn2.github.io/uacp/schema/v1/kinds/redaction-pattern",
+  "$id": "https://fusionlayerapp.github.io/uacp/schema/v1/kinds/redaction-pattern",
   "title": "UACP Redaction Pattern Body",
   "description": "Body schema for the redaction-pattern artifact kind — a pattern used to detect and redact sensitive content.",
   "type": "object",

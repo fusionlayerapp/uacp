@@ -9,6 +9,9 @@
 
 ## [Unreleased] — UACP-Memory@1 lifecycle, topics, and profile linkage
 
+### Changed
+- `schema/v1/**` (kinds, context-sharing) `$id`s moved from `https://hn2.github.io/uacp/schema/v1/` to `https://fusionlayerapp.github.io/uacp/schema/v1/` (#119), with no alias; `scripts/schema-lint.js` enforces the base.
+
 ### Added
 - `schema/v1/kinds/memory.schema.json` — additive optional fields: `lifecycle`
   (action/status/revision/previous_revision), `supersedes`, `derived_from`,
