@@ -34,9 +34,18 @@ Version skew visible today: the desktop/CLI pins `@hn2/pal-sdk` 0.14.0 and `@hn2
 | FLP | fusionlayerapp/flp (main) | unknown (no `package.json`; changelog has only `[Unreleased]`) | targets UACP 0.6.0 in examples and docs | kind schemas `schema/*.json`, `$id` base `https://flp.fusionlayer.app/schema/v1/` | none | unknown |
 | Vendor Adapter Protocol | fusionlayerapp/vendor-adapter-protocol (main) | 1.0.0 (`package.json`) | `spec/vendor-adapter-protocol.md`, protocol id `vendor-adapters/v1` | `schema/1.0.0/*` | none (no tags, no Releases) | `v1.0.0` changelog entry dated 2026-05-09 |
 
+## Policy
+
+Decisions recorded 2026-12-17 (Opus, strategy delegated by the owner). They apply to every product and standard in this matrix.
+
+- **Conformance.** A product conforms when it passes the UACP conformance harness (`conformance/harness/run.js`) at the UACP version it declares.
+- **Release cadence.** Each product releases on demand. This matrix is regenerated and checked by CI on every UACP release.
+- **Deprecation.** Pre-beta: one supported version. A breaking change bumps the major version. There are no legacy readers or aliases.
+- **Adoption evidence.** The rows of this matrix plus each product's pinned version on its default branch.
+
 ## Known gaps this matrix exposes
 
 - Desktop/CLI release dates and the feed contents are not recorded in the repository; the latest git tag lags `package.json` by about 80 patch versions.
 - Palexplorer server, Inkfold, Morningdesk, FLP, AAP, Capture Manifest and Vendor Adapter Protocol have no tags or GitHub Releases.
 - FusionLayer vendors UACP 0.7.0; FLP still targets UACP 0.6.0.
-- Conformance criteria, release cadence, deprecation policy and consumer adoption evidence from the issue are not yet written; `CONFORMANCE.md` and `ADOPTERS.md` cover only UACP.
+- `CONFORMANCE.md` and `ADOPTERS.md` cover only UACP; the other standards have no conformance harness of their own in this matrix yet.
