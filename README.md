@@ -11,8 +11,6 @@ UACP Core v0.7.0 — vendor-neutral conversation format. Optional encryption env
 
 Relationship and boundary guidance with ACP: [docs/ACP-UACP-RELATIONSHIP.md](docs/ACP-UACP-RELATIONSHIP.md)
 
-Cross-product versions and release channels: [docs/COMPATIBILITY-MATRIX.md](docs/COMPATIBILITY-MATRIX.md)
-
 Profile and implementation adapter guidance: [docs/UACP-PROFILES.md](docs/UACP-PROFILES.md)
 
 ## Conventions

@@ -55,6 +55,6 @@ Runs:
 
 - Routing decisions, orchestration, runtime state — engine-internal (per ADR 0033)
 - Operator implementations — code, not artifacts
-- Reference engine — lives in `hn2/fusionlayer`, not here
+- Reference engine — private, not in this repository
 
 UACP describes data crossing vendor boundaries only.
