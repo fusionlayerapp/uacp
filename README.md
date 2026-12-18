@@ -1,8 +1,7 @@
 # Unified AI Context Protocol (UACP) — Specification v0.7.0
 
-[![npm version](https://img.shields.io/npm/v/uacp.svg)](https://www.npmjs.com/package/uacp)
 [![CI](https://github.com/fusionlayerapp/uacp/actions/workflows/validate.yml/badge.svg)](https://github.com/fusionlayerapp/uacp/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: FusionLayer spec terms](https://img.shields.io/badge/License-see%20LICENSE-blue.svg)](LICENSE)
 [![Spec version](https://img.shields.io/badge/spec-v0.7.0-brightgreen.svg)](CHANGELOG.md)
 
 **Vendor-neutral conversation format. Adopted by FusionLayer engine.**
