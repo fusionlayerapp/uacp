@@ -3,7 +3,7 @@
 **Universal AI Context Protocol (UACP) — Core Specification**
 
 > **Status:** Draft — v0.2 narrows UACP-Core to context payloads only per
-> [ADR 0038](https://github.com/hn2/fusionlayer/blob/main/docs/decisions/0038-uacp-context-only-narrowing.md).
+> an internal engine decision (ADR 0038).
 > Operator/action shapes moved to [AAP](https://github.com/hn2/aap).
 > Capture provenance moved to [Capture-Manifest](https://github.com/hn2/capture-manifest).
 > Trace moved to UACP-Trace (separate draft, tracked in [#79](https://github.com/fusionlayerapp/uacp/issues/79)).
